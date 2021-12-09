@@ -30,18 +30,20 @@ TESTAR is an agent that randomly selects a block entity and navigates to it by u
 - ``se_commands_testar_teleport``
 TESTAR is an agent that uses admin controls to allow teleportation to entities or coordinates.
 
-_add testar SE GUI image here_
+![se_testar_gui](https://user-images.githubusercontent.com/32359126/145449090-7ac79417-7844-4462-903b-2e3b1ce922d6.png)
 
 If SUTConnector is COMMAND_LINE, TESTAR will start a new SE game instance with a specific SE local level.
 For this we need to indicate to the tool (SUTConnectorValue test.setting) 
 1. Where the SE game executable is located
 2. Where the SE local level is located
 
-_add testar SE command line image here_
+![image](https://user-images.githubusercontent.com/32359126/145449925-c5966b4b-4140-4b98-bbca-79309675a337.png)
 
 If SUTConnector is SUT_PROCESS_NAME, TESTAR will connect to the running SE instance and the running level.
 For this we need to indicate to the tool (SUTConnectorValue test.setting) 
 1. SE process name (`SpaceEngineers.exe` by default)
+
+![image](https://user-images.githubusercontent.com/32359126/145450053-6ba65ac8-e850-4819-8ba6-9c6d94628f27.png)
 
 Inside TESTAR Java Protocol (Edit protocol) we can modify the behaviour of the tool.
 - Imagine we want to add a block entity as an interactive widget
