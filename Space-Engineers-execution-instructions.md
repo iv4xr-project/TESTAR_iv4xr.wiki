@@ -30,7 +30,7 @@ TESTAR is an agent that randomly selects a block entity and navigates to it by u
 - ``se_commands_testar_teleport``
 TESTAR is an agent that uses admin controls to allow teleportation to entities or coordinates.
 
-![se_testar_gui](https://user-images.githubusercontent.com/32359126/145449090-7ac79417-7844-4462-903b-2e3b1ce922d6.png)
+![se_testar_gui](https://user-images.githubusercontent.com/32359126/145450258-7cd35dfe-d172-4c5b-b713-9a11b69d9ebb.png)
 
 If SUTConnector is COMMAND_LINE, TESTAR will start a new SE game instance with a specific SE local level.
 For this we need to indicate to the tool (SUTConnectorValue test.setting) 
