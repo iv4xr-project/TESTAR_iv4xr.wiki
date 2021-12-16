@@ -67,7 +67,7 @@ Before starting with the java protocols it is important to understand the Taggab
 Widget, State, Action and SUT objects represents and contains information of the LabRecruits entities, state, commands/goals to execute and the running game system. These 4 objects are Taggable, which means you can assign Tags to them.
 
 Tags are basically pairs of <Property Name, Property value>. TESTAR contains IV4XRtags to represent the Tags of iv4XR objects.\
-``widget.get(IV4XRtags.entityType)`` : Widget object contains an IV4XRtag property with the name entityType that contains the type of the LabRecruits entity (Button, Door, FireHazard, etc...)
+``widget.get(IV4XRtags.entityType)`` : Widget object contains an IV4XRtag property with the name ``entityType`` that contains the type of the LabRecruits entity (Button, Door, FireHazard, etc...)
 
 ### LabRecruits Edit Java Protocol
 
@@ -130,12 +130,24 @@ User can determine when he wants to stop the execution.
 TESTAR sequence is finished, the system is going to be stopped and closed.\
 User can programmatically customize a graceful shutdown.
 
-and the LabRecruits agent goals (Example: labrecruits_goal_agent_listener_complete):
-- Imagine we changed the LabRecruits level we want to test
-- Click Edit protocol
-- Go to beginSequence method
-- Change the goal testing-task
-- Compile and close
+### LabRecruits listener protocols
+
+Goal-Solving agents: https://github.com/iv4xr-project/aplib
+
+TESTAR has been extended with a _listening_ feature that allows to invoke a Goal-Solving iv4XR agent 
+and obtain information about what the agent is doing in the state of the SUT.\
+TESTAR is not going to execute any action, but will update the test agent every executeAction iteration.
+
+``void beginSequence(SUT system, State state)``
+This method is invoked before TESTAR generates a new sequence.\
+User needs to register the state and the system in the GoalLibListener class,\
+define the desired iv4XR agent goal and also register it in GoalLibListener.
+```
+GoalLibListener.setState(state);
+GoalLibListener.setSUT(system);
+goal = SEQ(GoalLibListener.entityInteracted("button1"));
+GoalLibListener.setAgentSubGoals(goal.getSubgoals());
+```
 
 ### TESTAR execution modes
 - Spy mode to move the camera on top of LabRecruits and inspect the observed entities that TESTAR observes
