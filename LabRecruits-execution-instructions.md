@@ -138,9 +138,9 @@ TESTAR has been extended with a _listening_ feature that allows to invoke a Goal
 and obtain information about what the agent is doing in the state of the SUT.\
 TESTAR is not going to execute any action, but will update the test agent every executeAction iteration.
 
-``void beginSequence(SUT system, State state)``
+``void beginSequence(SUT system, State state)``\
 This method is invoked before TESTAR generates a new sequence.\
-User needs to register the state and the system in the GoalLibListener class,\
+User needs to register the state and the system in the GoalLibListener class,
 define the desired iv4XR agent goal and also register it in GoalLibListener.
 ```
 GoalLibListener.setState(state);
