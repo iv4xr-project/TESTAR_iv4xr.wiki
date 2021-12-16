@@ -16,25 +16,39 @@ For any suggestions or error found, please open an issue or send an email to _ta
 - ``testar\bin\suts\gym\Windows\bin`` contains LabRecruits demo game
 - ``testar\bin\suts\levels`` contains LabRecruits demo levels
 
+Original game repository: https://github.com/iv4xr-project/labrecruits
+
+### LabRecruits Protocols
+
 TESTAR SUT specific protocols allow users to define how the tool connects and interacts with the SUT. 
-These protocols are a set of directories inside ``testar\bin\settings`` that contain a java protocol and test.setting file, 
-on which it is possible to add new directories (with java + test.setting) to create additional protocols.
+These protocols are a set of directories inside ``testar\bin\settings``. Every folder protocol contains:
+- A Java protocol that contains different java methods to customize the decision making of TESTAR.
+- A test.setting file to indicate TESTAR where is the SUT, where is OrientDB, how many actions to execute, etc...
+
+It is possible to create new protocols by creating a new folder with a new java protocol and test.setting file
 
 By default there are 7 protocols with 7 different implementations, 
 which can be modified or used to create additional protocols:
-- ``labrecruits_commands_agent_listener``
+
+- ``labrecruits_commands_agent_listener``\
 TESTAR is listening the Goal agents primitive commands to infer a StateModel
-- ``labrecruits_commands_testar_agent_dummy_explorer``
+
+- ``labrecruits_commands_testar_agent_dummy_explorer``\
 TESTAR is an agent that randomly explores (without a navigational map) the environment using primitive commands.
-- ``labrecruits_commands_testar_agent_navmesh_explorer``
+
+- ``labrecruits_commands_testar_agent_navmesh_explorer``\
 TESTAR is an agent that randomly explores the environment using primitive commands and the intenral navigational map.
-- ``labrecruits_emotional_agent``
+
+- ``labrecruits_emotional_agent``\
 Demo protocol to integrate the emotional agent properties inside the TESTAR State Model
-- ``labrecruits_goal_agent_listener_complete``
+
+- ``labrecruits_goal_agent_listener_complete``\
 TESTAR is listening the complete Goal agents tactics to infer a StateModel
-- ``labrecruits_goal_agent_listener_tick``
+
+- ``labrecruits_goal_agent_listener_tick``\
 TESTAR is listening the deliberation ticks Goal agents tactics to infer a StateModel
-- ``labrecruits_goal_testar_agent``
+
+- ``labrecruits_goal_testar_agent``\
 TESTAR is an agent that randomly explores the environment using the LabRecruits Goals.
 
 <img width="729" alt="iv4xr_testar_protocols" src="https://user-images.githubusercontent.com/32359126/145004026-f614e1e2-0cfa-43d6-bd00-0792007825ca.png">
@@ -46,7 +60,57 @@ With TESTAR GUI (SUTConnectorValue test.setting) we need to indicate to the tool
 
 ![image](https://user-images.githubusercontent.com/32359126/145004499-5e5e3c9f-78e7-4bbe-ab20-dd2c5256a71e.png)
 
-Inside TESTAR Java Protocol (Edit protocol) we can modify the behaviour of the tool,
+### iv4XR Tags
+
+Before starting with the java protocols it is important to understand the Taggable functionality of TESTAR objects.
+
+Widget, State, Action and SUT objects represents and contains information of the LabRecruits entities, state, commands/goals to execute and the running game system. These 4 objects are Taggable, which means you can assign Tags to them.
+
+Tags are basically pairs of <Property Name, Property value>. TESTAR contains IV4XRtags to represent the Tags of iv4XR objects.\
+``widget.get(IV4XRtags.entityType)`` : Widget object contains an IV4XRtag property with the name entityType that contains the type of the LabRecruits entity (Button, Door, FireHazard, etc...)
+
+### LabRecruits Edit Java Protocol
+
+Inside TESTAR Java Protocol (Edit protocol) we can modify the behaviour of the tool.
+Let's use ``labrecruits_commands_testar_agent_navmesh_explorer`` as an example:
+
+- ``void initialize(Settings settings)``\
+By default TESTAR loads all setting from the test.setting file (or the GUI if user did some change).\
+User can use this method to programatically access to the settings values.
+
+- ``State getState(SUT system)``\
+The state allows user to access to all widget entities that TESTAR is able to observe.\
+Users can iterate over the state to access to the widget objects.
+```
+  State state = super.getState(system);
+  for(Widget widget : state){
+    widget.get(IV4XRtags.entityType);
+  }
+```
+
+- ``Verdict getVerdict(State state)``\
+The verdict is used to determine if a state contains an error or not.\
+TESTAR checks by default if the system is running properly, but users can use this method to customize more sophisticated oracles.\
+Next example uses the state screenshot to invoke a notional method that determines if a screenshot contains errors or not.
+```
+  Verdict verdict = super.getVerdict(state);
+  boolean screenError = notionalMethodToValidateScreenshots(state.get(Tags.ScreenshotPath));
+  if(screenError) {
+    return new Verdict(Verdict.SEVERITY_FAIL, "Detected a not valid SUT screen");
+  }
+
+```
+
+- ``Set<Action> deriveActions(SUT system, State state)``\
+
+- ``Action selectAction(State state, Set<Action> actions)``\
+
+- ``boolean executeAction(SUT system, State state, Action action)``\
+
+- ``boolean moreActions(State state)``\
+
+- ``void stopSystem(SUT system)``\
+
 and the LabRecruits agent goals (Example: labrecruits_goal_agent_listener_complete):
 - Imagine we changed the LabRecruits level we want to test
 - Click Edit protocol
