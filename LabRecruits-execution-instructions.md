@@ -69,66 +69,15 @@ Widget, State, Action and SUT objects represents and contains information of the
 Tags are basically pairs of <Property Name, Property value>. TESTAR contains IV4XRtags to represent the Tags of iv4XR objects.\
 ``widget.get(IV4XRtags.entityType)`` : Widget object contains an IV4XRtag property with the name ``entityType`` that contains the type of the LabRecruits entity (Button, Door, FireHazard, etc...)
 
-### LabRecruits Edit Java Protocol
+### LabRecruits Java Protocols
+Next link contains general information about the Java protocols that TESTAR uses to cutomize the decision making in the different steps of the logical flow execution.\
+https://github.com/iv4xr-project/TESTAR_iv4xr/wiki/TESTAR-Java-Protocols
 
+Now we are going to focus on LabRecruits SUT examples
 Inside TESTAR Java Protocol (Edit protocol) we can modify the behaviour of the tool.
 Let's use ``labrecruits_commands_testar_agent_navmesh_explorer`` as an example:
 
-- ``void initialize(Settings settings)``\
-By default TESTAR loads all setting from the test.setting file (or the GUI if user did some change).\
-User can use this method to programatically access to the settings values.
-
-- ``State getState(SUT system)``\
-The state allows user to access to all widget entities that TESTAR is able to observe.\
-Users can iterate over the state to access to the widget objects.
-```
-State state = super.getState(system);
-for(Widget widget : state){
-  widget.get(IV4XRtags.entityType);
-}
-```
-
-- ``Verdict getVerdict(State state)``\
-The verdict is used to determine if a state contains an error or not.\
-TESTAR checks by default if the system is running properly, but users can use this method to customize more sophisticated oracles. 
-Next example uses the state screenshot to invoke a notional method that determines if a screenshot contains errors or not.
-```
-Verdict verdict = super.getVerdict(state);
-boolean screenError = notionalMethodToValidateScreenshots(state.get(Tags.ScreenshotPath));
-if(screenError) {
-  return new Verdict(Verdict.SEVERITY_FAIL, "Detected a not valid SUT screen");
-}
-```
-
-- ``Set<Action> deriveActions(SUT system, State state)``\
-This method defines which actions TESTAR is able to execute in each state.\
-We can check widget properties to determine which type of action TESTAR can execute.
-```
-for(Widget w : state) {
-  // If TESTAR observes an Interactive Entity (LabRecruits Button)
-  if(isInteractiveEntity(w)) {
-    // TESTAR adds the possibility to move and interact with the entity
-    labActions.add(new labActionCommandMoveInteract(w, labRecruitsEnv, agentId, w.get(IV4XRtags.entityPosition)));
-  }
-}
-```
-
-- ``Action selectAction(State state, Set<Action> actions)``\
-Based on the set of possible actions, TESTAR selects an action to be executed.\
-By default we select a random action or we use the State Model to select an unvisited one.\
-But the user can create is own action selection mechanism by using state or actions properties.
-
-- ``boolean executeAction(SUT system, State state, Action action)``\
-This method executes the selected action.\
-Usually we use this method to save information about the executed action.
-
-- ``boolean moreActions(State state)``\
-TESTAR uses this method to determine when to stop the generation of actions for the current sequence.\
-User can determine when he wants to stop the execution.
-
-- ``void stopSystem(SUT system)``\
-TESTAR sequence is finished, the system is going to be stopped and closed.\
-User can programmatically customize a graceful shutdown.
+TODO---------------------
 
 ### LabRecruits listener protocols
 
