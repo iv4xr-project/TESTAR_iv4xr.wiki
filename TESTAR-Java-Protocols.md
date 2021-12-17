@@ -8,13 +8,16 @@ Before starting with the java protocols it is important to understand the Taggab
 
 Widget, State, Action, Settings and SUT objects are created and used by TESTAR to represent the information about the system execution, system elements, type of actions and configuration settings. These 5 objects are Taggable, which means you can assign Tags to them.
 
-**Tags **are basically pairs of **<Property Name, Property value>**.\
+**Tags** are basically pairs of **<Property Name, Property value>**.\
 TESTAR uses two generic Tag classes to define general properties (Tags) and settings properties (ConfigTags).\
 And the properties specific to an implemented API technology or automation framework (Windows UIAutomation, Selenium Webdriver, IV4XR framework), are defined in specific API-Taggable classes (UIATags, WdTags, IV4XRTags).
 
-- All objects may have a generic description:\ `Widget.get(Tags.Desc)` `Action.get(Tags.Desc)`
-- Settings object uses configuration tags:\ `settings.get(ConfigTags.SUTConnector)`
-- Widgets can use Windows, Webdriver or IV4XR tags depending of the SUT:\ `Widget.get(UIATags.UIAItemType)` `Widget.get(WdTags.WebCssClasses)` `Widget.get(IV4XRtags.seOrientationForward)`
+- All objects may have a generic description:\
+`Widget.get(Tags.Desc)` `Action.get(Tags.Desc)`
+- Settings object uses configuration tags:\
+`settings.get(ConfigTags.SUTConnector)`
+- Widgets can use Windows, Webdriver or IV4XR tags depending of the SUT:\
+`Widget.get(UIATags.UIAItemType)` `Widget.get(WdTags.WebCssClasses)` `Widget.get(IV4XRtags.seOrientationForward)`
 
 ### TESTAR execution flow methods
 The abstract protocol class of TESTAR defines the main methods of the different interaction steps.\
@@ -47,7 +50,12 @@ https://github.com/iv4xr-project/TESTAR_iv4xr/blob/master/testar/src/org/fruit/m
 
 - ``void initialize(Settings settings)``\
 By default TESTAR loads all setting from the test.setting file (or the GUI if user did some change).\
-User can use this method to programatically access to the settings values.
+User can use this method to programatically access to the settings values.\
+For example, get a setting value to load a RL policy `PolicyFactory(settings.get(ConfigTags.Policy));`
+
+- ``void initTestSession()``\
+This method is called before the first test sequence, allowing for example setting up the test environment.\
+
 
 - ``State getState(SUT system)``\
 The state allows user to access to all widget entities that TESTAR is able to observe.\
