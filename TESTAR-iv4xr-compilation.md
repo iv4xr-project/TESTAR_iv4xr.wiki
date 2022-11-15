@@ -10,15 +10,6 @@ code.
 
 It should be possible to build the project using the instructions provided in the next section.
 
-### windows.dll (Allows TESTAR execution on Windows)
-
-TESTAR uses the ``windows.dll`` library to make calls to the Windows 10 systems.
-
-By default, there is a ``windows.dll`` inside ``\testar\resources\windows10\`` directory, 
-which is copied when we create a default distributed version, avoiding creating a new windows.dll in each compilation.
-
-If we add or modify functionality on the interaction with Windows 10 environments, we will need to compile a new windows.dll instead of copying the current version.
-
 ### Gradle tasks
 
 `gradlew` is the instruction to use the Gradle wrapper. 
@@ -42,4 +33,11 @@ Distributed files created inside:
 - ``testar\target\distributions\testar.zip``
 
 #### Running Gradle in Eclipse
-TODO use debugging task and execute Main java class
+TODO use debugging task and execute the Main java class
+
+### windows.dll (Allows TESTAR execution on Windows)
+TESTAR uses the ``windows.dll`` library to make calls to the Windows systems.
+
+By default, there is a ``windows.dll`` inside ``\testar\resources\windows10\`` directory, which is copied when we create a default distributed version, avoiding creating a new windows.dll in each compilation.
+
+If we add or modify functionality on the interaction with Windows environments, we will need to compile a new windows.dll instead of copying the current version.
