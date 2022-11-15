@@ -1,1 +1,17 @@
-Welcome to the TESTAR_iv4xr wiki!
+Welcome to the **TESTAR_iv4xr** wiki!
+
+TESTAR is a scriptless testing tool that integrates the iv4XR plugin to test eXtended Reality (XR) systems. The flow cycle of this scriptless process consists on:
+1. Use the iv4XR-plugin to observe the XR state.  
+2. Derive all possible actions to execute for each observed XR entity.  
+3. Select an action to execute by using a random, prioritization of Reinforcement Learning algorithm.  
+4. Execute the action.  
+5. Apply Oracles to validate if the XR system contains failures.  
+
+![reduced_TESTAR_flow_with_state_model](https://user-images.githubusercontent.com/32359126/146530247-55627264-7918-4749-b0cf-70e6f690b363.png)
+
+### Wiki structure
+- [iv4XR plugin extension](https://github.com/iv4xr-project/TESTAR_iv4xr/wiki/TESTAR-iv4xr-plugin-extension) TESTAR core was extended with an iv4XR java package to allow the tool to interact with the XR systems.  
+- [Java protocols](https://github.com/iv4xr-project/TESTAR_iv4xr/wiki/TESTAR-Java-Protocols) TESTAR java protocols allow users to customize the decision-making of the flow cycle.  
+- [LabRecruits](https://github.com/iv4xr-project/TESTAR_iv4xr/wiki/LabRecruits-instructions) TESTAR contains a set of protocols to explore the LabRecruits demo game automatically.  
+- [Space Engineers](https://github.com/iv4xr-project/TESTAR_iv4xr/wiki/Space-Engineers-instructions) TESTAR contains a set of protocols to explore the Space Engineers industry game automatically.  
+- [State Model](https://github.com/iv4xr-project/TESTAR_iv4xr/wiki/State-Model-and-OrientDB-instructions) TESTAR can infer a State Model automatically using the OrientDB database.  
