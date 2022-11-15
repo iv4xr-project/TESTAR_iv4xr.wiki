@@ -34,9 +34,9 @@ Distributed files created inside:
 
 #### Running TESTAR within IDE
 [After importing the project in Eclipse](https://github.com/iv4xr-project/TESTAR_iv4xr/wiki/TESTAR-iv4xr-compilation#import-gradle-project-into-eclipse-similar-to-other-ides-with-gradle) it is possible to execute TESTAR from the IDE.
-1. Execute the `debuggingDistribution` task from the group **distribution_iv4XR**
-2a. Launch the `testar\org\fruit\monkey\Main.java` class as a Java application
-2b. For IntelliJ (not Eclipse), the user needs to change the launching directory to `TESTAR_iv4xr\testar`
+1. Execute the `debuggingDistribution` task from the group **distribution_iv4XR**  
+2a. Launch the `testar\org\fruit\monkey\Main.java` class as a Java application  
+2b. For IntelliJ (not Eclipse), the user needs to change the launching directory to `TESTAR_iv4xr\testar`  
 
 ### windows.dll (Allows TESTAR execution on Windows)
 TESTAR uses the ``windows.dll`` library to make calls to the Windows systems.
