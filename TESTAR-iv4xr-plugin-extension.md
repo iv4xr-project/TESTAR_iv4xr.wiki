@@ -8,10 +8,10 @@
 - `SeElement` class is an extension that contains a larger set of SE properties.  
 
 ### IV4XR Widget Entity
-This class maps the hierarchy between widgets and implements the Taggable setter and getter methods.  
+`IV4XRWidgetEntity` class maps the hierarchy between widgets and implements the Taggable setter and getter methods.  
 
 ### IV4XR State
-- This class associates the IV4XRtags of the widgets with the IV4XRElement properties. The main class associates the generic XR tags and a small set of LabRecruits tags.  
+- `IV4XRState` class associates the IV4XRtags of the widgets with the IV4XRElement properties. The main class associates the generic XR tags and a small set of LabRecruits tags.  
 - `SeState` class is an extension that associates a larger set of SE tags.  
 
 ### IV4XR State Fetcher
