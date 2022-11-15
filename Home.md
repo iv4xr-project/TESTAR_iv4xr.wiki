@@ -32,3 +32,7 @@ TESTAR creates two main types of results while exploring the XR systems:
 ### TESTAR videos
 - TODO new video with LabRecruits
 - TODO new video with Space Engineers
+
+### Contact information
+On this wiki page, we are going to offer information about the configuration and execution of TESTAR for the exploration of the LabRecruits and Space Engineers systems under test.
+For any suggestions or errors found, please open an issue or send an email to _tanja@testar.org_ and _fernando@testar.org_ .
