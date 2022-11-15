@@ -1,6 +1,3 @@
-On this wiki page we are going to offer information about the configuration and execution of TESTAR for the exploration of the Space Engineers system under test.
-For any suggestions or error found, please open an issue or send an email to _tanja@testar.org_ and _fernando@testar.org_ .
-
 ### Space Engineers SUT
 Space Engineers (SE) game requires the installation of Windows dynamic-link libraries https://github.com/iv4xr-project/iv4xr-se-plugin
 - `C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers\Bin64\SpaceEngineers.exe` is the default steam directory that contains SE
