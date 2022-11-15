@@ -1,8 +1,5 @@
 TESTAR Java protocols allow users to customize the decision making of the tool in the different steps of the logical flow execution.
 
-### TESTAR execution flow picture
-![reduced_TESTAR_flow_with_state_model](https://user-images.githubusercontent.com/32359126/146530247-55627264-7918-4749-b0cf-70e6f690b363.png)
-
 ### Tags
 Before starting with the java protocols it is important to understand the Taggable functionality of TESTAR objects.
 
