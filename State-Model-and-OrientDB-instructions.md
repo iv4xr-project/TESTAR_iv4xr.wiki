@@ -28,6 +28,7 @@ In order to use the graphdb feature. A database must be created in OrientDB. To 
 - Go to Security tab and create a new user (testar/testar) with an active status and the admin role
 
 ### Using OrientDB graphdb on the local filesystem
+<!-- 
 OrientDB graph database can be used remotely or locally.
 Default TESTAR settings are predefined to connect with remote mode to a local OrientDB server:
 
@@ -40,6 +41,9 @@ Default TESTAR settings are predefined to connect with remote mode to a local Or
 		DataStorePassword = testar
 
 Also is possible to connect at file level without deploy the OrientDB locally:
+-->
+OrientDB graph database can be use with the plocal connection to connect at file level.  
+Default TESTAR settings are predefined to connect with remote mode to a local OrientDB server:  
 
 		StateModelEnabled = true
 		DataStore = OrientDB
