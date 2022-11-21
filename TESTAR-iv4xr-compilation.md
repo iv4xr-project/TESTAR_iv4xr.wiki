@@ -1,4 +1,4 @@
-The TESTAR-iv4xr software can be built with Gradle.  
+The TESTAR_iv4XR software can be built with Gradle.  
 It is possible to use Gradle tasks outside an IDE to compile and launch TESTAR or to use an IDE such as Eclipse or IntelliJ to import, develop, compile and execute TESTAR.  
 
 [TESTAR_iv4xr project installation video](https://www.youtube.com/watch?v=WxMFVnh5Uso)
