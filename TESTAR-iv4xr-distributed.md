@@ -1,0 +1,1 @@
+Document distributed approach
