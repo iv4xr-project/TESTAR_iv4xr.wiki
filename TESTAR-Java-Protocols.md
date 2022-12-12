@@ -20,6 +20,8 @@ And the properties specific to an implemented API technology or automation frame
 The abstract protocol class of TESTAR defines the main methods of the different interaction steps.\
 https://github.com/iv4xr-project/TESTAR_iv4xr/blob/master/testar/src/org/fruit/monkey/AbstractProtocol.java
 
+![TESTAR_methods_flow](https://user-images.githubusercontent.com/32359126/207031245-985fa4b2-aeae-45c7-ae9e-8adf30a04f98.png)
+
 ```
 /**
  * This is the abstract flow of TESTAR (generate mode):
