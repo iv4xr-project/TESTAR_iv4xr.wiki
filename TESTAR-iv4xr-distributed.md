@@ -22,3 +22,4 @@ Shell file that selects the TESTAR protocol and executes the TESTAR agent inside
 
 ### ISSUES
 * [runLabRecruitsImage](https://github.com/iv4xr-project/TESTAR_iv4xr/blob/distributed_dev/runLabRecruitsImage): Convert the end of the line to UNIX because this file will be executed inside the Ubuntu docker container. This avoids the `\r\n` issue (Windows carriage return).
+* [OrientDB object serialization](https://github.com/iv4xr-project/TESTAR_iv4xr/issues/1): Use the offered [OrientDB_iv4xr_version](https://github.com/iv4xr-project/TESTAR_iv4xr/releases/download/v3.3/orientdb-3.0.34_testar_iv4xr.zip) that include iv4xr libraries to avoid the exceptions when saving Vec3 or other iv4xr dependent classes in the State Model. 
