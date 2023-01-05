@@ -65,7 +65,7 @@ Inside TESTAR Java Protocol (Edit protocol) we can modify the behaviour of the t
 Let's use ``labrecruits_commands_testar_agent_navmesh_explorer`` as an example:
 
 * ``protected Set<Action> deriveActions(SUT system, State state)``\
-Indicate to TESTAR which actions to derive in the observed states.\
+Indicate to TESTAR which actions to derive in the observed states.
 
 ```
 1. Always add the possibility to explore the navigable nodes
@@ -83,7 +83,7 @@ for(Widget w : state) {
 ```
 
 * ``protected Action selectAction(State state, Set<Action> actions)``\
-Indicate to TESTAR how to select an action from all the available ones.\
+Indicate to TESTAR how to select an action from all the available ones.
 
 ```
 1. If the State Model is active, we can use the model information to select the next action to execute
@@ -94,7 +94,7 @@ RandomActionSelector.selectAction(actions);
 ```
 
 * ``protected boolean executeAction(SUT system, State state, Action action)``\
-Save the information about the selected action in the HTML report and execute it.\
+Save the information about the selected action in the HTML report and execute it.
 
 ```
 htmlReport.addSelectedAction(state, action);
@@ -129,4 +129,4 @@ GoalLibListener.setAgentSubGoals(goal.getSubgoals());
 ![image](https://user-images.githubusercontent.com/32359126/145001059-ba762bba-1fe1-422d-be6e-27c27ec98ba6.png)
 
 ### Videos
-
+* https://www.youtube.com/watch?v=st4FL_mMflE
