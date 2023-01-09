@@ -3,11 +3,10 @@ TESTAR can infer a State Model while in a state _s_, it selects and executes an 
 
 This model can be beneficial to visualize the action transitions, query the model and create offline oracles, or apply more intelligent action selection decisions as [Reinforcement Learning (RL) strategies](https://github.com/iv4xr-project/TESTAR_iv4xr/wiki/TESTAR-iv4xr-reinforcement-learning) by remembering what states were discovered and which actions were executed.  
 
-![model_clean](https://user-images.githubusercontent.com/32359126/211304522-22d8b10a-71d0-44cb-bebf-41ce865fd617.png)
+<img src="https://user-images.githubusercontent.com/32359126/211304522-22d8b10a-71d0-44cb-bebf-41ce865fd617.png" width=50% height=50%>
 
 ### Navigable state
-In XR systems, the TESTAR agent has the possibility of navigating around the virtual environment to reach the interactive entities. Because the entities that the agent observes are determined by an observation range, the position of the agent, and potential blocking elements, the
-exploratory FTA TESTAR needs to explore the navigable areas of the XR environments while storing the position of the entities to learn which of them are reachable.  
+In XR systems, the TESTAR agent can navigate around the virtual environment to reach the interactive entities. Because the entities that the agent observes are determined by an observation range, the position of the agent, and potential blocking elements, the exploratory FTA TESTAR needs to explore the XR environments' navigable areas while storing the entities' positions to learn which are reachable.  
 
 For this reason, the TESTAR state model is being extended with the concept of NavigableState. The objective of this new NavigableState is to allow TESTAR to explore the navigable positions of the environment as it saves the information of which entities are reachable, then executes interactive actions defined as NavigableAction (e.g., open a door by interacting with a button), to continue with a new exploration of the available state positions.  
 
