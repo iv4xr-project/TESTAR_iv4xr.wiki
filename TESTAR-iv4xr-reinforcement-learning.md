@@ -14,8 +14,30 @@ The module of the RL framework consists on:
 `WidgetTreeBasedRewardFunction:` the reward compares the actionable widgets of the previous and current states to give a higher reward when more widgets exist between states.  
 `ImageRecognitionBasedRewardFunction:` the reward function compares screenshots before and after executing an action. It compares the previous and current state and gives a higher reward when more changes exist between states.  
 
-* **QFunctionFactory** to calculate the Q-values of the Q-Function algorithms after performing an action. The users can implement their customized reward functions, but TESTAR offers a set of policies by default:  
+* **QFunctionFactory** to calculate the Q-values of the Q-Function algorithms after performing an action. The users can implement their customized q-functions, but TESTAR offers a set of policies by default:  
 `QlearningFunction: Q(S, A) ← Q(S, A) + α[R + γ * max Q(S0,a) − Q(S, A)]`  
 `SarsaQFunction: Q(S, A) ← Q(S, A) + α[R + γ * Q(S0, A0) − Q(S, A)]`  
 
 ![TESTAR_RL_diagram](https://user-images.githubusercontent.com/32359126/211300401-c3345c07-b189-445c-9a0a-d55af6492349.png)
+
+### LabRecruits
+The TESTAR tool contains an example of a customized protocol that uses the RL framework with the LabRecruits game `labrecruits_testar_reinforcement_learning`.  
+The `test.settings` file of the protocol allows users to enable and select between the existing modules to change the default random action selection mechanism to the RL calculation on top of the model.
+
+```
+#################################################################
+# Reinforcement learning settings
+#################################################################
+StateModelReinforcementLearningEnabled = true
+RewardFunction = CounterBasedRewardFunction
+Policy = EpsilonGreedyPolicy
+QFunction = SarsaQFunction
+Alpha = 1.0
+Gamma = 0.99
+DefaultValue = 0.0
+DefaultReward = 0.0
+Epsilon = 0.7
+MaxQValue = 1.0
+DecayRate = 0.0001
+Temperature = 1.0
+```
