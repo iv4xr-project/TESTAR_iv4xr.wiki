@@ -20,7 +20,7 @@ Detected Widgets, Actions, States and their respective relations are recorded to
 ### Download OrientDB 3.0.34 GA Community Edition (August 31st, 2020)
 https://www.orientdb.org/download
 
-https://s3.us-east-2.amazonaws.com/orientdb3/releases/3.0.34/orientdb-3.0.34.zip
+https://repo1.maven.org/maven2/com/orientechnologies/orientdb-community/3.0.34/orientdb-community-3.0.34.zip
 
 ``Warning: Since August 2020 there is version 3.1.X of OrientDB, however TESTAR currently requires the use of versions 3.0.X``
 
